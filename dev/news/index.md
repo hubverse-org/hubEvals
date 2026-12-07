@@ -4,6 +4,8 @@
 
 ## hubEvals 0.6.0
 
+CRAN release: 2026-11-24
+
 - New
   [`summarize_model_out_scores()`](https://hubverse-org.github.io/hubEvals/dev/reference/summarize_model_out_scores.md)
   summarizes per-forecast scores from
