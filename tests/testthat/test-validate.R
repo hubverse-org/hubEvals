@@ -49,3 +49,22 @@ test_that("validate_relative_metrics rejects bias as a relative metric", {
     regexp = "bias.*not supported for relative skill scores"
   )
 })
+
+
+test_that("get_task_id_cols excludes std_colnames and abbr cols", {
+  tbl <- data.frame(
+    model_id = "m1",
+    location = "US",
+    horizon = 1L,
+    output_type = "mean",
+    output_type_id = NA,
+    value = 1,
+    model_abbr = NA,
+    team_abbr = NA
+  )
+  expect_equal(get_task_id_cols(tbl), c("location", "horizon"))
+
+  # Empty result when no task ID columns are present
+  std_only <- tbl[, c(hubUtils::std_colnames, "model_abbr", "team_abbr")]
+  expect_equal(get_task_id_cols(std_only), character(0))
+})
