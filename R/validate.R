@@ -6,19 +6,11 @@
 #'
 #' @noRd
 get_task_id_cols <- function(model_out_tbl) {
-  model_out_cols <- colnames(model_out_tbl)
-  # To-do: hubUtils::std_colnames (non-task id cols)
-  non_task_cols <- c(
-    "model_id",
-    "output_type",
-    "output_type_id",
-    "value",
-    "model_abbr",
-    "team_abbr"
-  )
-  task_id_cols <- model_out_cols[!model_out_cols %in% non_task_cols]
-
-  task_id_cols
+  # Also exclude model_abbr/team_abbr: hubUtils::as_model_out_tbl() only
+  # merges them when model_id is absent, so they remain reachable when
+  # model_id is already present alongside them.
+  hubUtils::subset_task_id_names(colnames(model_out_tbl)) |>
+    setdiff(c("model_abbr", "team_abbr"))
 }
 
 #' Validate model_out_tbl and oracle_output arguments to transform functions
